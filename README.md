@@ -1,8 +1,8 @@
-#Calculadora de Rescisão Trabalhista CLT (2026)
+      Calculadora de Rescisão Trabalhista CLT (2026)
 
 Calculadora de rescisão de contrato de trabalho (CLT Brasil) desenvolvida em HTML5, CSS3 e JavaScript puro, em arquivo único e sem dependências externas. O demonstrativo segue a estrutura do TRCT (Termo de Rescisão do Contrato de Trabalho) e já aplica as tabelas oficiais de INSS e IRRF vigentes em 2026.
 
-Funcionalidades
+    Funcionalidades
 
 Modalidades de rescisão: Demissão sem justa causa, pedido de demissão, demissão por justa causa, acordo trabalhista (Art. 484-A da CLT) e término de contrato por prazo determinado/experiência.
 
@@ -12,7 +12,7 @@ Aviso prévio proporcional (Lei nº 12.506/2011): Cálculo automático de 30 dia
 
 Saldo de salário no padrão TRCT: Cálculo baseado no mês comercial de 30 dias.
 
-Tributação oficial 2026:
+    Tributação oficial 2026:
 
 INSS progressivo 2026 calculado separadamente para saldo de salário e 13º salário.
 
@@ -20,7 +20,7 @@ IRRF 2026 com comparação automática entre deduções legais e desconto simpli
 
 FGTS e Multa Rescisória: Painel dedicado com cálculo de 8% sobre as verbas rescisórias, multa de 40% (sem justa causa) ou 20% (acordo), e regra correta de saque no acordo (80% do saldo + 100% da multa).
 
-Usabilidade e Acessibilidade:
+    Usabilidade e Acessibilidade:
 
 Layout responsivo em duas colunas no desktop e empilhado no mobile.
 
@@ -30,7 +30,7 @@ Impressão limpa / exportação em PDF (@media print) e cópia rápida do resumo
 
 Atributos ARIA (aria-invalid, aria-describedby, aria-live="polite") para melhor leitura por tecnologias assistivas.
 
-Base Legal Utilizada
+    Base Legal Utilizada
 
 CLT — Consolidação das Leis do Trabalho (Decreto-Lei nº 5.452/1943) e Art. 484-A (Acordo Trabalhista).
 
