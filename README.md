@@ -2,6 +2,8 @@
 
 Calculadora de rescisão de contrato de trabalho (CLT Brasil) desenvolvida em HTML5, CSS3 e JavaScript puro, em arquivo único e sem dependências externas. O demonstrativo segue a estrutura do TRCT (Termo de Rescisão do Contrato de Trabalho) e já aplica as tabelas oficiais de INSS e IRRF vigentes em 2026.
 
+Experimente diretamente no Link: https://ferreiraecarlos.github.io/calculadora-rescisao-2026-2027/
+
     Funcionalidades
 
 Modalidades de rescisão: Demissão sem justa causa, pedido de demissão, demissão por justa causa, acordo trabalhista (Art. 484-A da CLT) e término de contrato por prazo determinado/experiência.
