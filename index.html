@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Rescisão Trabalhista CLT 2026</title>
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIÁVEIS (LIGHT / DARK MODE)
+       ========================================================================== */
+    :root {
+      --bg-body: #f3f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-input: #ffffff;
+      --border-color: #e2e8f0;
+      --border-focus: #2563eb;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+
+      --info: #0284c7;
+      --info-soft: #f0f9ff;
+      --info-border: #bae6fd;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.2s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-input: #0f172a;
+      --border-color: #293548;
+      --border-focus: #3b82f6;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.12);
+      --success-border: rgba(16, 185, 129, 0.3);
+
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --danger-border: rgba(248, 113, 113, 0.3);
+
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.12);
+      --warning-border: rgba(251, 191, 36, 0.3);
+
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.12);
+      --info-border: rgba(56, 189, 248, 0.3);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* ==========================================================================
+       HEADER
+       ========================================================================== */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary), #1e40af);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-year {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+    }
+
+    /* ==========================================================================
+       BOTÕES
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--text-muted);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border-color);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-icon {
+      padding: 9px;
+      width: 40px;
+      height: 40px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       LAYOUT PRINCIPAL (DUAS COLUNAS NO DESKTOP)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .main-grid {
+        grid-template-columns: minmax(360px, 430px) 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       CARDS & PAINÉIS
+       ========================================================================== */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 22px;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       FORMULÁRIO
+       ========================================================================== */
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-primary);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .form-control:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      background-color: var(--bg-subtle);
+    }
+
+    .form-error {
+      font-size: 0.78rem;
+      color: var(--danger);
+      display: none;
+      margin-top: 2px;
+    }
+
+    .form-group.has-error .form-control {
+      border-color: var(--danger);
+    }
+
+    .form-group.has-error .form-error {
+      display: block;
+    }
+
+    /* Seção Expansível */
+    details.advanced-section {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      padding: 12px 14px;
+    }
+
+    details.advanced-section summary {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    details.advanced-section summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.advanced-section summary .chevron {
+      transition: transform 0.2s ease;
+    }
+
+    details.advanced-section[open] summary .chevron {
+      transform: rotate(180deg);
+    }
+
+    .advanced-content {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       RESULTADOS (ESTILO TRCT)
+       ========================================================================== */
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .result-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .result-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Cards de Destaque */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-card.kpi-proventos {
+      border-color: var(--info-border);
+      background-color: var(--info-soft);
+    }
+
+    .kpi-card.kpi-descontos {
+      border-color: var(--danger-border);
+      background-color: var(--danger-soft);
+    }
+
+    .kpi-card.kpi-liquido {
+      border-color: var(--success-border);
+      background-color: var(--success-soft);
+    }
+
+    .kpi-card.kpi-fgts {
+      border-color: var(--warning-border);
+      background-color: var(--warning-soft);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-proventos .kpi-value { color: var(--info); }
+    .kpi-descontos .kpi-value { color: var(--danger); }
+    .kpi-liquido .kpi-value { color: var(--success); }
+    .kpi-fgts .kpi-value { color: var(--warning); }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Tabelas TRCT */
+    .trct-section {
+      margin-top: 4px;
+    }
+
+    .trct-section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-green { background-color: var(--success); }
+    .dot-red { background-color: var(--danger); }
+    .dot-amber { background-color: var(--warning); }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    table.trct-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.trct-table th,
+    table.trct-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    table.trct-table th {
+      background-color: var(--bg-subtle);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    table.trct-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.trct-table td.col-ref {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    table.trct-table td.col-val,
+    table.trct-table th.col-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .val-pos { color: var(--success); }
+    .val-neg { color: var(--danger); }
+
+    table.trct-table tfoot td {
+      background-color: var(--bg-subtle);
+      font-weight: 700;
+      border-top: 2px solid var(--border-color);
+    }
+
+    /* Painel Consolidado Final (Empresa + FGTS) */
+    .summary-banner {
+      background: linear-gradient(135deg, var(--bg-subtle), var(--primary-soft));
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .summary-item-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .summary-item-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .summary-item.highlight .summary-item-value {
+      color: var(--primary);
+      font-size: 1.4rem;
+    }
+
+    /* Memória de Cálculo */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .memory-item {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.84rem;
+    }
+
+    .memory-item strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .tag-yes { background: var(--success-soft); color: var(--success); }
+    .tag-no { background: var(--danger-soft); color: var(--danger); }
+
+    /* Toast de Feedback */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Rodapé */
+    .app-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       ESTILOS DE IMPRESSÃO (@media print)
+       ========================================================================== */
+    @media print {
+      :root, [data-theme="dark"] {
+        --bg-body: #ffffff;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f8fafc;
+        --border-color: #cbd5e1;
+        --text-primary: #000000;
+        --text-secondary: #334155;
+        --text-muted: #475569;
+        --success: #047857;
+        --danger: #b91c1c;
+        --warning: #b45309;
+        --info: #0369a1;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .no-print,
+      .form-column,
+      .header-actions,
+      .result-toolbar-actions,
+      .toast {
+        display: none !important;
+      }
+
+      .main-grid {
+        display: block !important;
+      }
+
+      .card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+
+      .kpi-card,
+      .summary-banner,
+      .memory-item,
+      .table-wrapper {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+
+      .kpi-value,
+      .val-pos,
+      .val-neg,
+      .summary-item-value {
+        color: #000000 !important;
+      }
+
+      .app-header {
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+      }
+
+      .brand-icon {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+            <line x1="8" y1="6" x2="16" y2="6"></line>
+            <line x1="16" y1="14" x2="16" y2="18"></line>
+            <path d="M16 10h.01"></path>
+            <path d="M12 10h.01"></path>
+            <path d="M8 10h.01"></path>
+            <path d="M12 14h.01"></path>
+            <path d="M8 14h.01"></path>
+            <path d="M12 18h.01"></path>
+            <path d="M8 18h.01"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Calculadora de Rescisão CLT</h1>
+          <p>Demonstrativo trabalhista atualizado com tabelas oficiais INSS &amp; IRRF 2026</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="badge-year">Tabelas Oficiais 2026</span>
+        <button type="button" class="btn btn-ghost" id="btnExemplo" title="Preencher com dados de exemplo">
+          Preencher Exemplo
+        </button>
+        <button type="button" class="btn btn-secondary btn-icon" id="btnTheme" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">
+          <!-- Ícone atualizado via JS -->
+          <svg id="iconTheme" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-grid">
+      <!-- COLUNA ESQUERDA: FORMULÁRIO -->
+      <section class="card form-column" aria-label="Dados para cálculo da rescisão">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            Dados do Contrato
+          </h2>
+        </div>
+
+        <form id="rescisaoForm" class="form-grid" novalidate>
+          <!-- Salário Bruto -->
+          <div class="form-group" id="groupSalario">
+            <label for="salarioBruto" class="form-label">
+              Salário Bruto Mensal (R$)
+            </label>
+            <input type="text" id="salarioBruto" class="form-control" inputmode="numeric" placeholder="R$ 0,00" required />
+            <span class="form-error" id="errSalario">Informe um salário bruto maior que zero.</span>
+          </div>
+
+          <!-- Datas -->
+          <div class="form-row-2">
+            <div class="form-group" id="groupAdmissao">
+              <label for="dataAdmissao" class="form-label">Data de Admissão</label>
+              <input type="date" id="dataAdmissao" class="form-control" required />
+              <span class="form-error" id="errAdmissao">Informe a data de admissão.</span>
+            </div>
+            <div class="form-group" id="groupDemissao">
+              <label for="dataDemissao" class="form-label">Data de Demissão</label>
+              <input type="date" id="dataDemissao" class="form-control" required />
+              <span class="form-error" id="errDemissao">Deve ser igual ou posterior à admissão.</span>
+            </div>
+          </div>
+
+          <!-- Motivo da Rescisão -->
+          <div class="form-group">
+            <label for="motivoRescisao" class="form-label">Motivo da Rescisão</label>
+            <select id="motivoRescisao" class="form-control">
+              <option value="sem_justa_causa">Demissão sem Justa Causa</option>
+              <option value="pedido_demissao">Pedido de Demissão</option>
+              <option value="justa_causa">Demissão por Justa Causa</option>
+              <option value="acordo">Acordo Trabalhista (Art. 484-A CLT)</option>
+              <option value="termino_contrato">Término de Contrato de Experiência / Prazo Determinado</option>
+            </select>
+          </div>
+
+          <!-- Aviso Prévio -->
+          <div class="form-group">
+            <label for="avisoPrevio" class="form-label">
+              Aviso Prévio
+              <span class="form-hint" id="avisoHint">Lei 12.506/2011</span>
+            </label>
+            <select id="avisoPrevio" class="form-control">
+              <option value="indenizado">Indenizado (pago pela empresa)</option>
+              <option value="trabalhado">Trabalhado</option>
+              <option value="dispensado">Dispensado / Não se aplica</option>
+            </select>
+          </div>
+
+          <!-- Férias Vencidas -->
+          <div class="form-group">
+            <label for="feriasVencidas" class="form-label">Férias Vencidas</label>
+            <select id="feriasVencidas" class="form-control">
+              <option value="0">Não possui</option>
+              <option value="1">1 período vencido (30 dias)</option>
+              <option value="2">2 períodos vencidos (60 dias)</option>
+            </select>
+          </div>
+
+          <!-- Opções Adicionais -->
+          <details class="advanced-section" id="advancedSection">
+            <summary>
+              <span>Opções Adicionais (FGTS, IRRF, Descontos)</span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+
+            <div class="advanced-content">
+              <!-- Saldo FGTS -->
+              <div class="form-group">
+                <label for="saldoFgts" class="form-label">Saldo atual do FGTS (R$)</label>
+                <input type="text" id="saldoFgts" class="form-control" inputmode="numeric" placeholder="R$ 0,00" />
+                <label class="checkbox-row">
+                  <input type="checkbox" id="estimarFgts" checked />
+                  <span>Estimar FGTS automaticamente (aprox.: 8% × salário atual × meses trabalhados)</span>
+                </label>
+              </div>
+
+              <!-- Dependentes e Outros Descontos -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="dependentes" class="form-label">Dependentes (IRRF)</label>
+                  <input type="number" id="dependentes" class="form-control" min="0" max="20" step="1" value="0" />
+                </div>
+                <div class="form-group">
+                  <label for="outrosDescontos" class="form-label">Outros Descontos (R$)</label>
+                  <input type="text" id="outrosDescontos" class="form-control" inputmode="numeric" placeholder="R$ 0,00" />
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Ações do Formulário -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-full">
+              Calcular Rescisão
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnLimpar" title="Limpar formulário">
+              Limpar
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- COLUNA DIREITA: DEMONSTRATIVO TRCT -->
+      <section class="card" aria-label="Demonstrativo de Rescisão (TRCT)">
+        <div class="card-header result-toolbar">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 17h6"></path>
+              <path d="M9 13h6"></path>
+              <path d="M9 9h2"></path>
+              <path d="M5 21h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2z"></path>
+            </svg>
+            Demonstrativo de Rescisão (TRCT)
+          </h2>
+
+          <div class="result-toolbar-actions">
+            <button type="button" class="btn btn-ghost" id="btnCopiar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copiar Resumo
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnImprimir">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Imprimir / Salvar PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Container Dinâmico dos Resultados -->
+        <div id="resultContainer" class="results-stack" aria-live="polite">
+          <div class="empty-state">
+            Preencha os dados ao lado para visualizar o demonstrativo completo da rescisão.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        <strong>Aviso Legal:</strong> Os valores apresentados são estimativas baseadas na CLT (Consolidação das Leis do Trabalho), Lei nº 12.506/2011, Portaria Interministerial MPS/MF nº 13/2026 (INSS 2026) e Lei nº 15.270/2025 (IRRF 2026). Convenções coletivas, adicionais (insalubridade, periculosidade, horas extras) e médias variáveis podem alterar o valor final homologado.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Toast de notificação -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * ==========================================================================
+     * CALCULADORA DE RESCISÃO TRABALHISTA CLT 2026 (VANILLA JS)
+     * ==========================================================================
+     */
+    (function () {
+      'use strict';
+
+      // ========================================================================
+      // 1. CONSTANTES E TABELAS OFICIAIS 2026
+      // ========================================================================
+      const TABELA_INSS_2026 = [
+        { limite: 1621.00, aliquota: 0.075, deducao: 0.00 },
+        { limite: 2902.84, aliquota: 0.090, deducao: 24.32 },
+        { limite: 4354.27, aliquota: 0.120, deducao: 111.40 },
+        { limite: 8475.55, aliquota: 0.140, deducao: 198.49 }
+      ];
+      const TETO_INSS_2026 = 8475.55;
+      const DESCONTO_MAX_INSS_2026 = 988.09;
+
+      const IRRF_DEDUCAO_DEPENDENTE = 189.59;
+      const IRRF_DESCONTO_SIMPLIFICADO = 607.20;
+      const TABELA_IRRF_2026 = [
+        { limite: 2428.80, aliquota: 0.000, deducao: 0.00 },
+        { limite: 2826.65, aliquota: 0.075, deducao: 182.16 },
+        { limite: 3751.05, aliquota: 0.150, deducao: 394.16 },
+        { limite: 4664.68, aliquota: 0.225, deducao: 675.49 },
+        { limite: Infinity, aliquota: 0.275, deducao: 908.73 }
+      ];
+
+      const MOTIVOS_LABEL = {
+        sem_justa_causa: 'Demissão sem Justa Causa',
+        pedido_demissao: 'Pedido de Demissão',
+        justa_causa: 'Demissão por Justa Causa',
+        acordo: 'Acordo Trabalhista (Art. 484-A CLT)',
+        termino_contrato: 'Término de Contrato de Experiência / Prazo Determinado'
+      };
+
+      // ========================================================================
+      // 2. ELEMENTOS DO DOM
+      // ========================================================================
+      const form = document.getElementById('rescisaoForm');
+      const elSalario = document.getElementById('salarioBruto');
+      const elAdmissao = document.getElementById('dataAdmissao');
+      const elDemissao = document.getElementById('dataDemissao');
+      const elMotivo = document.getElementById('motivoRescisao');
+      const elAviso = document.getElementById('avisoPrevio');
+      const elAvisoHint = document.getElementById('avisoHint');
+      const elFeriasVencidas = document.getElementById('feriasVencidas');
+      const elSaldoFgts = document.getElementById('saldoFgts');
+      const elEstimarFgts = document.getElementById('estimarFgts');
+      const elDependentes = document.getElementById('dependentes');
+      const elOutrosDescontos = document.getElementById('outrosDescontos');
+
+      const groupSalario = document.getElementById('groupSalario');
+      const groupAdmissao = document.getElementById('groupAdmissao');
+      const groupDemissao = document.getElementById('groupDemissao');
+
+      const resultContainer = document.getElementById('resultContainer');
+      const btnExemplo = document.getElementById('btnExemplo');
+      const btnLimpar = document.getElementById('btnLimpar');
+      const btnCopiar = document.getElementById('btnCopiar');
+      const btnImprimir = document.getElementById('btnImprimir');
+      const btnTheme = document.getElementById('btnTheme');
+      const iconTheme = document.getElementById('iconTheme');
+      const toastEl = document.getElementById('toast');
+
+      let ultimoResultado = null;
+      let validacaoAtiva = false;
+
+      function marcarErro(group, input, temErro) {
+        group.classList.toggle('has-error', temErro);
+        const errEl = group.querySelector('.form-error');
+        if (temErro) {
+          input.setAttribute('aria-invalid', 'true');
+          if (errEl && errEl.id) input.setAttribute('aria-describedby', errEl.id);
+        } else {
+          input.removeAttribute('aria-invalid');
+          input.removeAttribute('aria-describedby');
+        }
+      }
+
+      // ========================================================================
+      // 3. UTILITÁRIOS DE FORMATAÇÃO E DATAS
+      // ========================================================================
+      function round2(val) {
+        return Math.round((val + Number.EPSILON) * 100) / 100;
+      }
+
+      function formatBRL(value) {
+        const num = Number(value) || 0;
+        return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function parseBRL(str) {
+        if (!str) return 0;
+        const cleaned = String(str).replace(/[^\d,]/g, '').replace(',', '.');
+        return parseFloat(cleaned) || 0;
+      }
+
+      function applyCurrencyMask(input) {
+        let digits = input.value.replace(/\D/g, '');
+        if (!digits) {
+          input.value = '';
+          return;
+        }
+        const num = parseInt(digits, 10) / 100;
+        input.value = formatBRL(num);
+      }
+
+      function parseDateLocal(dateStr) {
+        if (!dateStr) return null;
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatDateBR(date) {
+        if (!date) return '-';
+        const d = String(date.getDate()).padStart(2, '0');
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const y = date.getFullYear();
+        return `${d}/${m}/${y}`;
+      }
+
+      function addDays(date, days) {
+        const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        result.setDate(result.getDate() + days);
+        return result;
+      }
+
+      function daysInMonth(year, monthIndex) {
+        return new Date(year, monthIndex + 1, 0).getDate();
+      }
+
+      /**
+       * Calcula anos, meses e dias exatos entre duas datas
+       */
+      function calcularTempoServico(inicio, fim) {
+        let anos = fim.getFullYear() - inicio.getFullYear();
+        let meses = fim.getMonth() - inicio.getMonth();
+        let dias = fim.getDate() - inicio.getDate();
+
+        if (dias < 0) {
+          meses -= 1;
+          const mesAnterior = new Date(fim.getFullYear(), fim.getMonth(), 0);
+          dias += mesAnterior.getDate();
+        }
+        if (meses < 0) {
+          anos -= 1;
+          meses += 12;
+        }
+
+        const totalMesesAprox = anos * 12 + meses + (dias >= 15 ? 1 : 0);
+        return { anos, meses, dias, totalMesesAprox };
+      }
+
+      /**
+       * Conta meses com >= 15 dias trabalhados por ano civil (exercício),
+       * separando o 13º do ano da demissão e o de eventual projeção no ano seguinte.
+       */
+      function calcularAvos13PorExercicio(admissao, demissao, dataProjetada) {
+        const exercicios = [];
+        for (let ano = demissao.getFullYear(); ano <= dataProjetada.getFullYear(); ano++) {
+          const inicioAno = new Date(ano, 0, 1);
+          const fimAno = new Date(ano, 11, 31);
+          const ini = admissao > inicioAno ? admissao : inicioAno;
+          const fim = dataProjetada < fimAno ? dataProjetada : fimAno;
+          if (ini > fim) continue;
+
+          let avosAno = 0;
+          for (let mes = ini.getMonth(); mes <= fim.getMonth(); mes++) {
+            const primeiroDiaMes = new Date(ano, mes, 1);
+            const ultimoDiaMes = new Date(ano, mes + 1, 0);
+            const a = ini > primeiroDiaMes ? ini : primeiroDiaMes;
+            const b = fim < ultimoDiaMes ? fim : ultimoDiaMes;
+            const diasTrabalhados = Math.round((b - a) / 86400000) + 1;
+            if (diasTrabalhados >= 15) avosAno++;
+          }
+          const avos = Math.min(12, avosAno);
+          if (avos > 0) {
+            exercicios.push({ ano, avos });
+          }
+        }
+        return exercicios;
+      }
+
+      /**
+       * Calcula avos de férias proporcionais no período aquisitivo atual
+       */
+      function calcularAvosFeriasProporcionais(admissao, dataFinal) {
+        if (dataFinal < admissao) return 0;
+
+        // Encontra o início do período aquisitivo atual
+        let inicioPeriodo = new Date(dataFinal.getFullYear(), admissao.getMonth(), admissao.getDate());
+        if (inicioPeriodo > dataFinal) {
+          inicioPeriodo = new Date(dataFinal.getFullYear() - 1, admissao.getMonth(), admissao.getDate());
+        }
+
+        const diff = calcularTempoServico(inicioPeriodo, dataFinal);
+        const avos = diff.meses + (diff.dias >= 15 ? 1 : 0);
+        return Math.min(12, avos);
+      }
+
+      // ========================================================================
+      // 4. CÁLCULOS TRIBUTÁRIOS OFICIAIS 2026 (INSS & IRRF)
+      // ========================================================================
+      function calcularINSS2026(valorBruto) {
+        if (valorBruto <= 0) {
+          return { valor: 0, aliquotaEfetiva: 0 };
+        }
+        if (valorBruto >= TETO_INSS_2026) {
+          const aliquotaEfetiva = (DESCONTO_MAX_INSS_2026 / valorBruto) * 100;
+          return { valor: DESCONTO_MAX_INSS_2026, aliquotaEfetiva };
+        }
+
+        let desconto = 0;
+        for (const faixa of TABELA_INSS_2026) {
+          if (valorBruto <= faixa.limite) {
+            desconto = round2(valorBruto * faixa.aliquota - faixa.deducao);
+            break;
+          }
+        }
+        desconto = Math.max(0, Math.min(DESCONTO_MAX_INSS_2026, desconto));
+        const aliquotaEfetiva = (desconto / valorBruto) * 100;
+        return { valor: desconto, aliquotaEfetiva };
+      }
+
+      function calcularIRRF2026(rendimentoBruto, valorInss, numDependentes) {
+        if (rendimentoBruto <= 0) {
+          return {
+            valor: 0,
+            criterio: 'Isento',
+            reducao2026: 0,
+            baseCalculo: 0,
+            aliquotaEfetiva: 0
+          };
+        }
+
+        // Regra 2026 (Lei 15.270/2025): Isenção total até R$ 5.000,00 brutos
+        if (rendimentoBruto <= 5000.00) {
+          return {
+            valor: 0,
+            criterio: 'Isenção Total 2026 (bruto ≤ R$ 5.000,00)',
+            reducao2026: 0,
+            baseCalculo: 0,
+            aliquotaEfetiva: 0
+          };
+        }
+
+        const deducoesLegais = round2(valorInss + numDependentes * IRRF_DEDUCAO_DEPENDENTE);
+        const usaSimplificado = IRRF_DESCONTO_SIMPLIFICADO > deducoesLegais;
+        const deducaoAplicada = usaSimplificado ? IRRF_DESCONTO_SIMPLIFICADO : deducoesLegais;
+        const baseCalculo = Math.max(0, round2(rendimentoBruto - deducaoAplicada));
+
+        let irrfTabela = 0;
+        for (const faixa of TABELA_IRRF_2026) {
+          if (baseCalculo <= faixa.limite) {
+            irrfTabela = round2(baseCalculo * faixa.aliquota - faixa.deducao);
+            break;
+          }
+        }
+        irrfTabela = Math.max(0, irrfTabela);
+
+        let reducao2026 = 0;
+        let irrfFinal = irrfTabela;
+        let textoReducao = '';
+
+        if (rendimentoBruto > 5000.00 && rendimentoBruto <= 7350.00) {
+          reducao2026 = round2(Math.max(0, 978.62 - 0.133145 * rendimentoBruto));
+          irrfFinal = round2(Math.max(0, irrfTabela - reducao2026));
+          textoReducao = ` + Redução 2026 (-${formatBRL(reducao2026)})`;
+        }
+
+        const criterioBase = usaSimplificado
+          ? `Desconto Simplificado (${formatBRL(IRRF_DESCONTO_SIMPLIFICADO)})`
+          : `Deduções Legais (${formatBRL(deducoesLegais)})`;
+
+        return {
+          valor: irrfFinal,
+          criterio: criterioBase + textoReducao,
+          reducao2026,
+          baseCalculo,
+          aliquotaEfetiva: rendimentoBruto > 0 ? (irrfFinal / rendimentoBruto) * 100 : 0
+        };
+      }
+
+      // ========================================================================
+      // 5. MOTOR DE CÁLCULO DA RESCISÃO
+      // ========================================================================
+      function calcularRescisao() {
+        const salario = parseBRL(elSalario.value);
+        const admissao = parseDateLocal(elAdmissao.value);
+        const demissao = parseDateLocal(elDemissao.value);
+        const motivo = elMotivo.value;
+        const tipoAviso = elAviso.value;
+        const feriasVencidasQtd = parseInt(elFeriasVencidas.value, 10) || 0;
+        const dependentes = Math.max(0, parseInt(elDependentes.value, 10) || 0);
+        const outrosDescontos = parseBRL(elOutrosDescontos.value);
+        const estimarFgts = elEstimarFgts.checked;
+
+        // Validações (erros visuais só aparecem depois da primeira tentativa de cálculo)
+        let valido = true;
+        const demissaoInvalida = !demissao || (admissao && demissao < admissao);
+        if (salario <= 0 || !admissao || demissaoInvalida) valido = false;
+
+        marcarErro(groupSalario, elSalario, validacaoAtiva && salario <= 0);
+        marcarErro(groupAdmissao, elAdmissao, validacaoAtiva && !admissao);
+        marcarErro(groupDemissao, elDemissao, validacaoAtiva && !!demissaoInvalida);
+
+        if (!valido) {
+          resultContainer.innerHTML = validacaoAtiva
+            ? `<div class="empty-state">Corrija os campos destacados em vermelho para calcular a rescisão.</div>`
+            : `<div class="empty-state">Preencha os dados ao lado para visualizar o demonstrativo completo da rescisão.</div>`;
+          ultimoResultado = null;
+          return;
+        }
+
+        // Tempo de serviço
+        const tempo = calcularTempoServico(admissao, demissao);
+        const diasAvisoProporcional = Math.min(90, 30 + tempo.anos * 3);
+
+        // Projeção da data final (aviso prévio indenizado pela empresa ou acordo)
+        let diasProjecao = 0;
+        if (tipoAviso === 'indenizado' && (motivo === 'sem_justa_causa' || motivo === 'acordo')) {
+          diasProjecao = diasAvisoProporcional;
+        }
+        const dataProjetada = addDays(demissao, diasProjecao);
+
+        // Listas de verbas
+        const proventos = [];
+        const descontos = [];
+
+        // 1) SALDO DE SALÁRIO
+        const diasNoMesDemissao = daysInMonth(demissao.getFullYear(), demissao.getMonth());
+        let diasTrabalhadosMes = demissao.getDate();
+        if (admissao.getFullYear() === demissao.getFullYear() && admissao.getMonth() === demissao.getMonth()) {
+          diasTrabalhadosMes = demissao.getDate() - admissao.getDate() + 1;
+        }
+        // Mês comercial de 30 dias (padrão do TRCT), limitado a 30 dias
+        const diasSaldo = Math.min(diasTrabalhadosMes, 30);
+        const mesCompleto = diasTrabalhadosMes >= diasNoMesDemissao;
+        const valorSaldoSalario = mesCompleto
+          ? salario
+          : round2((salario / 30) * diasSaldo);
+
+        proventos.push({
+          descricao: 'Saldo de Salário',
+          referencia: mesCompleto ? 'Mês completo (30 dias)' : `${diasSaldo}/30 dias`,
+          valor: valorSaldoSalario
+        });
+
+        // 2) AVISO PRÉVIO
+        let valorAvisoPago = 0;
+        if (motivo === 'sem_justa_causa' && tipoAviso === 'indenizado') {
+          valorAvisoPago = round2((salario / 30) * diasAvisoProporcional);
+          proventos.push({
+            descricao: 'Aviso Prévio Indenizado',
+            referencia: `${diasAvisoProporcional} dias (Lei 12.506/11)`,
+            valor: valorAvisoPago
+          });
+        } else if (motivo === 'acordo' && tipoAviso === 'indenizado') {
+          valorAvisoPago = round2(((salario / 30) * diasAvisoProporcional) * 0.5);
+          proventos.push({
+            descricao: 'Aviso Prévio Indenizado (50% - Acordo)',
+            referencia: `50% de ${diasAvisoProporcional} dias`,
+            valor: valorAvisoPago
+          });
+        } else if (motivo === 'pedido_demissao' && tipoAviso === 'indenizado') {
+          descontos.push({
+            descricao: 'Desconto de Aviso Prévio não cumprido',
+            referencia: '30 dias',
+            valor: salario
+          });
+        }
+
+        // 3) 13º SALÁRIO PROPORCIONAL POR EXERCÍCIO (Não devido na Justa Causa)
+        const parcelas13 = [];
+        let valorDecimoTerceiro = 0;
+        if (motivo !== 'justa_causa') {
+          const exercicios13 = calcularAvos13PorExercicio(admissao, demissao, dataProjetada);
+          const multiExercicio = exercicios13.length > 1;
+          for (const ex of exercicios13) {
+            const valor = round2((salario / 12) * ex.avos);
+            if (valor > 0) {
+              const ehProjecaoAnoSeguinte = ex.ano > demissao.getFullYear();
+              const descricao = multiExercicio
+                ? (ehProjecaoAnoSeguinte
+                    ? `13º Salário Proporcional (${ex.ano} — projeção)`
+                    : `13º Salário Proporcional (${ex.ano})`)
+                : '13º Salário Proporcional';
+              parcelas13.push({ ano: ex.ano, avos: ex.avos, valor, multiExercicio });
+              valorDecimoTerceiro = round2(valorDecimoTerceiro + valor);
+              proventos.push({
+                descricao,
+                referencia: `${ex.avos}/12 avos`,
+                valor
+              });
+            }
+          }
+        }
+
+        // 4) FÉRIAS VENCIDAS + 1/3 (Devidas em todas as modalidades se selecionadas)
+        if (feriasVencidasQtd > 0) {
+          const valorFeriasVencidas = round2(salario * feriasVencidasQtd);
+          const tercoVencidas = round2(valorFeriasVencidas / 3);
+          proventos.push({
+            descricao: 'Férias Vencidas',
+            referencia: `${feriasVencidasQtd} período(s)`,
+            valor: valorFeriasVencidas
+          });
+          proventos.push({
+            descricao: '1/3 Constitucional sobre Férias Vencidas',
+            referencia: '1/3',
+            valor: tercoVencidas
+          });
+        }
+
+        // 5) FÉRIAS PROPORCIONAIS + 1/3 (Não devidas na Justa Causa)
+        let avosFerias = 0;
+        if (motivo !== 'justa_causa') {
+          avosFerias = calcularAvosFeriasProporcionais(admissao, dataProjetada);
+          if (avosFerias > 0) {
+            const valorFeriasProp = round2((salario / 12) * avosFerias);
+            const tercoProp = round2(valorFeriasProp / 3);
+            proventos.push({
+              descricao: 'Férias Proporcionais',
+              referencia: `${avosFerias}/12 avos`,
+              valor: valorFeriasProp
+            });
+            proventos.push({
+              descricao: '1/3 Constitucional sobre Férias Proporcionais',
+              referencia: '1/3',
+              valor: tercoProp
+            });
+          }
+        }
+
+        // 6) DESCONTOS: INSS 2026 (Separado para Saldo de Salário e 13º)
+        const inssSalario = calcularINSS2026(valorSaldoSalario);
+        if (inssSalario.valor > 0) {
+          descontos.push({
+            descricao: 'INSS sobre Saldo de Salário',
+            referencia: `Alíquota efetiva ${inssSalario.aliquotaEfetiva.toFixed(2)}%`,
+            valor: inssSalario.valor
+          });
+        }
+
+        const tributos13 = parcelas13.map(p => {
+          const inss = calcularINSS2026(p.valor);
+          const irrf = calcularIRRF2026(p.valor, inss.valor, dependentes);
+          const sufixoAno = p.multiExercicio ? ` (${p.ano})` : '';
+          if (inss.valor > 0) {
+            descontos.push({
+              descricao: `INSS sobre 13º Salário${sufixoAno}`,
+              referencia: `Alíquota efetiva ${inss.aliquotaEfetiva.toFixed(2)}%`,
+              valor: inss.valor
+            });
+          }
+          return { ano: p.ano, multiExercicio: p.multiExercicio, inss, irrf };
+        });
+
+        // 7) DESCONTOS: IRRF 2026 (Separado para Saldo de Salário e por exercício do 13º)
+        const irrfSalario = calcularIRRF2026(valorSaldoSalario, inssSalario.valor, dependentes);
+        if (irrfSalario.valor > 0) {
+          descontos.push({
+            descricao: 'IRRF sobre Saldo de Salário',
+            referencia: `Alíquota efetiva ${irrfSalario.aliquotaEfetiva.toFixed(2)}%`,
+            valor: irrfSalario.valor
+          });
+        }
+
+        for (const t of tributos13) {
+          if (t.irrf.valor > 0) {
+            const sufixoAno = t.multiExercicio ? ` (${t.ano})` : '';
+            descontos.push({
+              descricao: `IRRF sobre 13º Salário${sufixoAno}`,
+              referencia: `Alíquota efetiva ${t.irrf.aliquotaEfetiva.toFixed(2)}%`,
+              valor: t.irrf.valor
+            });
+          }
+        }
+
+        const irrf13Resumo = tributos13.length === 0
+          ? 'Isento / Não aplicável'
+          : (tributos13.length === 1
+              ? tributos13[0].irrf.criterio
+              : tributos13.map(t => `${t.ano}: ${t.irrf.criterio}`).join(' | '));
+
+        // 8) OUTROS DESCONTOS
+        if (outrosDescontos > 0) {
+          descontos.push({
+            descricao: 'Outros Descontos / Adiantamentos',
+            referencia: 'Informado',
+            valor: outrosDescontos
+          });
+        }
+
+        // TOTAIS DA RESCISÃO (EMPRESA)
+        const totalProventos = round2(proventos.reduce((acc, item) => acc + item.valor, 0));
+        const totalDescontos = round2(descontos.reduce((acc, item) => acc + item.valor, 0));
+        const liquidoRescisao = round2(Math.max(0, totalProventos - totalDescontos));
+
+        // 9) FGTS E MULTA RESCISÓRIA
+        let saldoFgtsAnterior = parseBRL(elSaldoFgts.value);
+        if (estimarFgts) {
+          saldoFgtsAnterior = round2(salario * 0.08 * Math.max(1, tempo.totalMesesAprox));
+          elSaldoFgts.value = formatBRL(saldoFgtsAnterior);
+        }
+
+        const baseFgtsRescisao = round2(valorSaldoSalario + valorDecimoTerceiro + valorAvisoPago);
+        const fgtsRescisao = round2(baseFgtsRescisao * 0.08);
+        const baseMultaFgts = round2(saldoFgtsAnterior + fgtsRescisao);
+
+        let percentualMulta = 0;
+        if (motivo === 'sem_justa_causa') percentualMulta = 0.40;
+        else if (motivo === 'acordo') percentualMulta = 0.20;
+
+        const multaFgts = round2(baseMultaFgts * percentualMulta);
+        const totalContaFgts = round2(baseMultaFgts + multaFgts);
+
+        let percentualSaque = 0;
+        if (motivo === 'sem_justa_causa' || motivo === 'termino_contrato') percentualSaque = 1.0;
+        else if (motivo === 'acordo') percentualSaque = 0.8;
+
+        // No acordo (art. 484-A) saca-se 80% do saldo; a multa de 20% é paga integralmente.
+        const saqueFgts = motivo === 'acordo'
+          ? round2(baseMultaFgts * 0.8 + multaFgts)
+          : round2(totalContaFgts * percentualSaque);
+        const totalGeralEstimado = round2(liquidoRescisao + saqueFgts);
+
+        // Direito ao Seguro-Desemprego
+        const direitoSeguro = motivo === 'sem_justa_causa';
+
+        ultimoResultado = {
+          salario,
+          admissao,
+          demissao,
+          dataProjetada,
+          diasProjecao,
+          diasAvisoProporcional,
+          motivo,
+          motivoLabel: MOTIVOS_LABEL[motivo],
+          tempo,
+          proventos,
+          descontos,
+          totalProventos,
+          totalDescontos,
+          liquidoRescisao,
+          saldoFgtsAnterior,
+          fgtsRescisao,
+          multaFgts,
+          percentualMulta,
+          percentualSaque,
+          saqueFgts,
+          totalGeralEstimado,
+          irrfSalario,
+          irrf13Resumo,
+          direitoSeguro
+        };
+
+        renderResultados(ultimoResultado);
+      }
+
+      // ========================================================================
+      // 6. RENDERIZAÇÃO DO DEMONSTRATIVO
+      // ========================================================================
+      function renderResultados(r) {
+        const rowsProventos = r.proventos.map(item => `
+          <tr>
+            <td>${item.descricao}</td>
+            <td class="col-ref">${item.referencia}</td>
+            <td class="col-val val-pos">+ ${formatBRL(item.valor)}</td>
+          </tr>
+        `).join('');
+
+        const rowsDescontos = r.descontos.length > 0
+          ? r.descontos.map(item => `
+              <tr>
+                <td>${item.descricao}</td>
+                <td class="col-ref">${item.referencia}</td>
+                <td class="col-val val-neg">- ${formatBRL(item.valor)}</td>
+              </tr>
+            `).join('')
+          : `<tr><td colspan="3" class="col-ref" style="text-align:center;">Nenhum desconto aplicável.</td></tr>`;
+
+        const textoTempo = `${r.tempo.anos} ano(s), ${r.tempo.meses} mês(es) e ${r.tempo.dias} dia(s)`;
+        const textoProjecao = r.diasProjecao > 0
+          ? `${formatDateBR(r.dataProjetada)} (+${r.diasProjecao} dias de aviso indenizado)`
+          : `${formatDateBR(r.demissao)} (sem projeção de aviso)`;
+
+        resultContainer.innerHTML = `
+          <!-- Cards de Destaque -->
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-proventos">
+              <span class="kpi-label">Total Bruto (Proventos)</span>
+              <span class="kpi-value">${formatBRL(r.totalProventos)}</span>
+              <span class="kpi-sub">${r.proventos.length} verba(s) positiva(s)</span>
+            </div>
+            <div class="kpi-card kpi-descontos">
+              <span class="kpi-label">Total de Descontos</span>
+              <span class="kpi-value">${formatBRL(r.totalDescontos)}</span>
+              <span class="kpi-sub">INSS, IRRF e outros</span>
+            </div>
+            <div class="kpi-card kpi-liquido">
+              <span class="kpi-label">Líquido da Rescisão</span>
+              <span class="kpi-value">${formatBRL(r.liquidoRescisao)}</span>
+              <span class="kpi-sub">Pago pela empresa</span>
+            </div>
+            <div class="kpi-card kpi-fgts">
+              <span class="kpi-label">Saque FGTS + Multa</span>
+              <span class="kpi-value">${formatBRL(r.saqueFgts)}</span>
+              <span class="kpi-sub">${r.motivo === 'acordo' ? '80% do saldo + 100% da multa' : (r.percentualSaque > 0 ? `Saque de ${Math.round(r.percentualSaque * 100)}%` : 'Sem direito a saque')}</span>
+            </div>
+          </div>
+
+          <!-- Tabela de Proventos -->
+          <div class="trct-section">
+            <h3 class="trct-section-title"><span class="dot dot-green"></span> Proventos (Verbas Rescisórias)</h3>
+            <div class="table-wrapper">
+              <table class="trct-table">
+                <thead>
+                  <tr>
+                    <th>Descrição da Verba</th>
+                    <th>Referência</th>
+                    <th class="col-val">Valor</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsProventos}</tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2">Total de Proventos</td>
+                    <td class="col-val val-pos">${formatBRL(r.totalProventos)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tabela de Descontos -->
+          <div class="trct-section">
+            <h3 class="trct-section-title"><span class="dot dot-red"></span> Descontos</h3>
+            <div class="table-wrapper">
+              <table class="trct-table">
+                <thead>
+                  <tr>
+                    <th>Descrição do Desconto</th>
+                    <th>Referência</th>
+                    <th class="col-val">Valor</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsDescontos}</tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2">Total de Descontos</td>
+                    <td class="col-val val-neg">- ${formatBRL(r.totalDescontos)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Painel FGTS e Multa Rescisória -->
+          <div class="trct-section">
+            <h3 class="trct-section-title"><span class="dot dot-amber"></span> FGTS e Multa Rescisória (Conta Vinculada)</h3>
+            <div class="table-wrapper">
+              <table class="trct-table">
+                <tbody>
+                  <tr>
+                    <td>Saldo Anterior do FGTS</td>
+                    <td class="col-ref">${elEstimarFgts.checked ? 'Estimado (8% × meses)' : 'Informado'}</td>
+                    <td class="col-val">${formatBRL(r.saldoFgtsAnterior)}</td>
+                  </tr>
+                  <tr>
+                    <td>FGTS da Rescisão (8%)</td>
+                    <td class="col-ref">Sobre Saldo, 13º e Aviso</td>
+                    <td class="col-val">${formatBRL(r.fgtsRescisao)}</td>
+                  </tr>
+                  <tr>
+                    <td>Multa Rescisória do FGTS</td>
+                    <td class="col-ref">${r.percentualMulta > 0 ? `${Math.round(r.percentualMulta * 100)}% sobre saldo + mês` : 'Não aplicável'}</td>
+                    <td class="col-val">${formatBRL(r.multaFgts)}</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2">Total de FGTS + Multa para Saque (${r.motivo === 'acordo' ? '80% saldo + 100% multa' : `${Math.round(r.percentualSaque * 100)}%`})</td>
+                    <td class="col-val">${formatBRL(r.saqueFgts)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Consolidado Final -->
+          <div class="summary-banner">
+            <div class="summary-item">
+              <div class="summary-item-label">Valor Líquido da Rescisão (Pago pela Empresa)</div>
+              <div class="summary-item-value">${formatBRL(r.liquidoRescisao)}</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-item-label">Total de FGTS + Multa para Saque</div>
+              <div class="summary-item-value">${formatBRL(r.saqueFgts)}</div>
+            </div>
+            <div class="summary-item highlight">
+              <div class="summary-item-label">Total Geral Estimado (Rescisão + Saque FGTS)</div>
+              <div class="summary-item-value">${formatBRL(r.totalGeralEstimado)}</div>
+            </div>
+          </div>
+
+          <!-- Memória de Cálculo -->
+          <div class="trct-section">
+            <h3 class="trct-section-title">Memória de Cálculo &amp; Resumo Técnico</h3>
+            <div class="memory-grid">
+              <div class="memory-item">
+                <strong>Tempo de Casa</strong>
+                ${textoTempo} (${formatDateBR(r.admissao)} a ${formatDateBR(r.demissao)})
+              </div>
+              <div class="memory-item">
+                <strong>Aviso Prévio Proporcional</strong>
+                ${r.diasAvisoProporcional} dias (30 + 3 dias por ano completo, máx. 90)
+              </div>
+              <div class="memory-item">
+                <strong>Data Projetada (13º e Férias)</strong>
+                ${textoProjecao}
+              </div>
+              <div class="memory-item">
+                <strong>Critério IRRF 2026 (Saldo de Salário)</strong>
+                ${r.irrfSalario.criterio}
+              </div>
+              <div class="memory-item">
+                <strong>Critério IRRF 2026 (13º Salário)</strong>
+                ${r.irrf13Resumo}
+              </div>
+              <div class="memory-item">
+                <strong>Seguro-Desemprego</strong>
+                <span class="tag ${r.direitoSeguro ? 'tag-yes' : 'tag-no'}">
+                  ${r.direitoSeguro ? 'Com direito (se cumprir carência legal)' : 'Sem direito nesta modalidade'}
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ========================================================================
+      // 7. ADAPTAÇÃO DINÂMICA DO AVISO PRÉVIO CONFORME MOTIVO
+      // ========================================================================
+      function atualizarOpcoesAviso() {
+        const motivo = elMotivo.value;
+        const optIndenizado = elAviso.querySelector('option[value="indenizado"]');
+        const optTrabalhado = elAviso.querySelector('option[value="trabalhado"]');
+
+        if (motivo === 'justa_causa' || motivo === 'termino_contrato') {
+          elAviso.value = 'dispensado';
+          elAviso.disabled = true;
+          elAvisoHint.textContent = 'Não aplicável';
+        } else {
+          elAviso.disabled = false;
+          if (motivo === 'pedido_demissao') {
+            optIndenizado.textContent = 'Não cumprido (descontado 30 dias)';
+            optTrabalhado.textContent = 'Trabalhado';
+            elAvisoHint.textContent = '30 dias';
+          } else if (motivo === 'acordo') {
+            optIndenizado.textContent = 'Indenizado (50% proporcional)';
+            optTrabalhado.textContent = 'Trabalhado';
+            elAvisoHint.textContent = 'Art. 484-A CLT';
+          } else {
+            optIndenizado.textContent = 'Indenizado (pago pela empresa)';
+            optTrabalhado.textContent = 'Trabalhado';
+            elAvisoHint.textContent = 'Lei 12.506/2011';
+          }
+        }
+      }
+
+      // ========================================================================
+      // 8. COPIAR RESUMO & IMPRIMIR
+      // ========================================================================
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function copiarResumo() {
+        if (!ultimoResultado) {
+          showToast('Calcule a rescisão antes de copiar o resumo.');
+          return;
+        }
+        const r = ultimoResultado;
+        const linhas = [
+          '=== DEMONSTRATIVO DE RESCISÃO CLT 2026 ===',
+          `Motivo: ${r.motivoLabel}`,
+          `Período: ${formatDateBR(r.admissao)} a ${formatDateBR(r.demissao)}`,
+          `Salário Bruto: ${formatBRL(r.salario)}`,
+          '',
+          '--- PROVENTOS ---',
+          ...r.proventos.map(p => `• ${p.descricao} (${p.referencia}): + ${formatBRL(p.valor)}`),
+          `Total Proventos: ${formatBRL(r.totalProventos)}`,
+          '',
+          '--- DESCONTOS ---',
+          ...(r.descontos.length ? r.descontos.map(d => `• ${d.descricao} (${d.referencia}): - ${formatBRL(d.valor)}`) : ['• Nenhum desconto']),
+          `Total Descontos: - ${formatBRL(r.totalDescontos)}`,
+          '',
+          '--- RESUMO FINAL ---',
+          `Valor Líquido da Rescisão (Empresa): ${formatBRL(r.liquidoRescisao)}`,
+          `Total de FGTS + Multa para Saque: ${formatBRL(r.saqueFgts)}`,
+          `TOTAL GERAL ESTIMADO: ${formatBRL(r.totalGeralEstimado)}`
+        ];
+
+        const texto = linhas.join('\n');
+
+        function fallbackCopy() {
+          const textarea = document.createElement('textarea');
+          textarea.value = texto;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          let ok = false;
+          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+          document.body.removeChild(textarea);
+          showToast(ok ? 'Resumo copiado para a área de transferência!' : 'Não foi possível copiar automaticamente.');
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto)
+            .then(() => showToast('Resumo copiado para a área de transferência!'))
+            .catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      // ========================================================================
+      // 9. TEMA CLARO / ESCURO (LOCALSTORAGE + PREFERS-COLOR-SCHEME)
+      // ========================================================================
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('clt_calc_theme', theme); } catch (e) { /* armazenamento indisponível */ }
+        if (theme === 'dark') {
+          // Ícone Sol
+          iconTheme.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+        } else {
+          // Ícone Lua
+          iconTheme.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        }
+      }
+
+      function initTheme() {
+        let saved = null;
+        try { saved = localStorage.getItem('clt_calc_theme'); } catch (e) { saved = null; }
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          applyTheme(prefersDark ? 'dark' : 'light');
+        }
+      }
+
+      // ========================================================================
+      // 10. PREENCHIMENTO DE EXEMPLO & EVENTOS
+      // ========================================================================
+      function preencherExemplo() {
+        validacaoAtiva = true;
+        elSalario.value = formatBRL(5800.00);
+        elAdmissao.value = '2023-03-10';
+        elDemissao.value = '2026-11-20';
+        elMotivo.value = 'sem_justa_causa';
+        atualizarOpcoesAviso();
+        elAviso.value = 'indenizado';
+        elFeriasVencidas.value = '0';
+        elEstimarFgts.checked = true;
+        elSaldoFgts.disabled = true;
+        elDependentes.value = '1';
+        elOutrosDescontos.value = formatBRL(0);
+        calcularRescisao();
+      }
+
+      function limparFormulario() {
+        elSalario.value = '';
+        elAdmissao.value = '';
+        elDemissao.value = '';
+        elMotivo.value = 'sem_justa_causa';
+        atualizarOpcoesAviso();
+        elAviso.value = 'indenizado';
+        elFeriasVencidas.value = '0';
+        elEstimarFgts.checked = true;
+        elSaldoFgts.value = '';
+        elSaldoFgts.disabled = true;
+        elDependentes.value = '0';
+        elOutrosDescontos.value = '';
+        validacaoAtiva = false;
+        marcarErro(groupSalario, elSalario, false);
+        marcarErro(groupAdmissao, elAdmissao, false);
+        marcarErro(groupDemissao, elDemissao, false);
+        resultContainer.innerHTML = '<div class="empty-state">Preencha os dados ao lado para visualizar o demonstrativo completo da rescisão.</div>';
+        ultimoResultado = null;
+      }
+
+      // Máscaras monetárias
+      [elSalario, elSaldoFgts, elOutrosDescontos].forEach(input => {
+        input.addEventListener('input', () => {
+          applyCurrencyMask(input);
+          calcularRescisao();
+        });
+      });
+
+      // Recálculo instantâneo
+      // Um único evento por controle evita cálculo duplicado
+      [elAdmissao, elDemissao, elAviso, elFeriasVencidas].forEach(el => {
+        el.addEventListener('change', calcularRescisao);
+      });
+      elDependentes.addEventListener('input', calcularRescisao);
+
+      elMotivo.addEventListener('change', () => {
+        atualizarOpcoesAviso();
+        calcularRescisao();
+      });
+
+      elEstimarFgts.addEventListener('change', () => {
+        elSaldoFgts.disabled = elEstimarFgts.checked;
+        calcularRescisao();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        validacaoAtiva = true;
+        calcularRescisao();
+      });
+
+      btnExemplo.addEventListener('click', () => {
+        preencherExemplo();
+        showToast('Dados de exemplo carregados!');
+      });
+
+      btnLimpar.addEventListener('click', limparFormulario);
+      btnCopiar.addEventListener('click', copiarResumo);
+      btnImprimir.addEventListener('click', () => window.print());
+
+      btnTheme.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      // Inicialização
+      initTheme();
+      elSaldoFgts.disabled = elEstimarFgts.checked;
+      atualizarOpcoesAviso();
+    })();
+  </script>
+</body>
+</html>
