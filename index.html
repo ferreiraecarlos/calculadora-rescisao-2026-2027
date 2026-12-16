@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calculadora de Rescisão Trabalhista CLT 2026</title>
+  <title>Calculadora Trabalhista CLT 2026 — Rescisão &amp; Hora Extra</title>
   <style>
     /* ==========================================================================
        DESIGN SYSTEM & VARIÁVEIS (LIGHT / DARK MODE)
@@ -239,6 +239,83 @@
 
     .btn-full {
       width: 100%;
+    }
+
+
+    /* ==========================================================================
+       NAVEGAÇÃO POR ABAS (RESCISÃO / HORA EXTRA)
+       ========================================================================== */
+    .tab-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      margin-bottom: 22px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    .tab-panel[hidden] {
+      display: none !important;
+    }
+
+    .time-input-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .input-suffix-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-suffix-wrap .form-control {
+      padding-right: 42px;
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
     }
 
     /* ==========================================================================
@@ -737,6 +814,8 @@
       }
 
       .no-print,
+      .tab-nav,
+      .tab-panel[hidden],
       .form-column,
       .header-actions,
       .result-toolbar-actions,
@@ -802,8 +881,8 @@
           </svg>
         </div>
         <div>
-          <h1>Calculadora de Rescisão CLT</h1>
-          <p>Demonstrativo trabalhista atualizado com tabelas oficiais INSS &amp; IRRF 2026</p>
+          <h1>Calculadora Trabalhista CLT</h1>
+          <p>Rescisão de contrato e horas extras com tabelas oficiais INSS &amp; IRRF 2026</p>
         </div>
       </div>
 
@@ -819,8 +898,29 @@
       </div>
     </header>
 
+    <!-- Navegação entre Calculadoras -->
+    <nav class="tab-nav no-print" role="tablist" aria-label="Selecionar calculadora">
+      <button type="button" class="tab-btn active" id="tabRescisao" role="tab" aria-selected="true" aria-controls="panelRescisao">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        Rescisão CLT
+      </button>
+      <button type="button" class="tab-btn" id="tabHoraExtra" role="tab" aria-selected="false" aria-controls="panelHoraExtra">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        Hora Extra
+      </button>
+    </nav>
+
     <!-- Conteúdo Principal -->
-    <main class="main-grid">
+    <main>
+      <div id="panelRescisao" class="tab-panel main-grid" role="tabpanel" aria-labelledby="tabRescisao">
       <!-- COLUNA ESQUERDA: FORMULÁRIO -->
       <section class="card form-column" aria-label="Dados para cálculo da rescisão">
         <div class="card-header">
@@ -979,6 +1079,230 @@
           </div>
         </div>
       </section>
+      </div>
+
+      <!-- ABA 2: CALCULADORA DE HORA EXTRA -->
+      <div id="panelHoraExtra" class="tab-panel main-grid" role="tabpanel" aria-labelledby="tabHoraExtra" hidden>
+        <!-- COLUNA ESQUERDA: FORMULÁRIO HORA EXTRA -->
+        <section class="card form-column" aria-label="Dados para cálculo de horas extras">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              Dados das Horas Extras
+            </h2>
+          </div>
+
+          <form id="horaExtraForm" class="form-grid" novalidate>
+            <!-- Salário Bruto -->
+            <div class="form-group" id="groupHeSalario">
+              <label for="heSalarioBruto" class="form-label">Salário Bruto Mensal (R$)</label>
+              <input type="text" id="heSalarioBruto" class="form-control" inputmode="numeric" placeholder="R$ 0,00" required />
+              <span class="form-error" id="errHeSalario">Informe um salário bruto maior que zero.</span>
+            </div>
+
+            <!-- Jornada Mensal -->
+            <div class="form-group">
+              <label for="heJornada" class="form-label">
+                Jornada Mensal (Divisor)
+                <span class="form-hint">Padrão CLT: 220h</span>
+              </label>
+              <select id="heJornada" class="form-control">
+                <option value="220" selected>220 horas/mês (44h semanais)</option>
+                <option value="200">200 horas/mês (40h semanais)</option>
+                <option value="180">180 horas/mês (36h semanais)</option>
+                <option value="150">150 horas/mês (30h semanais)</option>
+                <option value="custom">Personalizado</option>
+              </select>
+            </div>
+
+            <!-- Divisor Personalizado -->
+            <div class="form-group" id="groupHeJornadaCustom" hidden>
+              <label for="heJornadaCustom" class="form-label">Horas Mensais (Personalizado)</label>
+              <input type="number" id="heJornadaCustom" class="form-control" min="1" max="360" step="1" placeholder="Ex.: 210" />
+              <span class="form-error" id="errHeJornadaCustom">Informe um divisor maior que zero.</span>
+            </div>
+
+            <!-- Horas Extras 50% -->
+            <div class="form-group">
+              <label for="he50Horas" class="form-label">
+                Horas Extras 50%
+                <span class="form-hint">Dias úteis / Sábados</span>
+              </label>
+              <div class="time-input-pair">
+                <div class="input-suffix-wrap">
+                  <input type="number" id="he50Horas" class="form-control" min="0" step="1" value="0" aria-label="Horas extras 50% - horas" />
+                  <span class="input-suffix">h</span>
+                </div>
+                <div class="input-suffix-wrap">
+                  <input type="number" id="he50Minutos" class="form-control" min="0" max="59" step="1" value="0" aria-label="Horas extras 50% - minutos" />
+                  <span class="input-suffix">min</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Horas Extras 100% -->
+            <div class="form-group">
+              <label for="he100Horas" class="form-label">
+                Horas Extras 100%
+                <span class="form-hint">Domingos e Feriados</span>
+              </label>
+              <div class="time-input-pair">
+                <div class="input-suffix-wrap">
+                  <input type="number" id="he100Horas" class="form-control" min="0" step="1" value="0" aria-label="Horas extras 100% - horas" />
+                  <span class="input-suffix">h</span>
+                </div>
+                <div class="input-suffix-wrap">
+                  <input type="number" id="he100Minutos" class="form-control" min="0" max="59" step="1" value="0" aria-label="Horas extras 100% - minutos" />
+                  <span class="input-suffix">min</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Opções Adicionais -->
+            <details class="advanced-section" id="heAdvancedSection">
+              <summary>
+                <span>Opções Adicionais (Noturna, DSR, Adicionais, IRRF)</span>
+                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+
+              <div class="advanced-content">
+                <!-- Adicionais fixos na base -->
+                <div class="form-group">
+                  <label for="heAdicionaisBase" class="form-label">
+                    Adicionais na Base (R$)
+                    <span class="form-hint">Periculosidade / Insalubridade</span>
+                  </label>
+                  <input type="text" id="heAdicionaisBase" class="form-control" inputmode="numeric" placeholder="R$ 0,00" />
+                </div>
+
+                <!-- HE Noturna 50% -->
+                <div class="form-group">
+                  <label for="heNot50Horas" class="form-label">
+                    HE Noturna 50% (22h às 5h)
+                    <span class="form-hint">Tempo de relógio</span>
+                  </label>
+                  <div class="time-input-pair">
+                    <div class="input-suffix-wrap">
+                      <input type="number" id="heNot50Horas" class="form-control" min="0" step="1" value="0" aria-label="Horas extras noturnas 50% - horas" />
+                      <span class="input-suffix">h</span>
+                    </div>
+                    <div class="input-suffix-wrap">
+                      <input type="number" id="heNot50Minutos" class="form-control" min="0" max="59" step="1" value="0" aria-label="Horas extras noturnas 50% - minutos" />
+                      <span class="input-suffix">min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- HE Noturna 100% -->
+                <div class="form-group">
+                  <label for="heNot100Horas" class="form-label">
+                    HE Noturna 100% (Dom/Feriado)
+                    <span class="form-hint">Tempo de relógio</span>
+                  </label>
+                  <div class="time-input-pair">
+                    <div class="input-suffix-wrap">
+                      <input type="number" id="heNot100Horas" class="form-control" min="0" step="1" value="0" aria-label="Horas extras noturnas 100% - horas" />
+                      <span class="input-suffix">h</span>
+                    </div>
+                    <div class="input-suffix-wrap">
+                      <input type="number" id="heNot100Minutos" class="form-control" min="0" max="59" step="1" value="0" aria-label="Horas extras noturnas 100% - minutos" />
+                      <span class="input-suffix">min</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Config Adicional Noturno -->
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="hePercNoturno" class="form-label">Adic. Noturno (%)</label>
+                    <input type="number" id="hePercNoturno" class="form-control" min="0" max="100" step="1" value="20" />
+                  </div>
+                  <div class="form-group">
+                    <label for="heDependentes" class="form-label">Dependentes (IRRF)</label>
+                    <input type="number" id="heDependentes" class="form-control" min="0" max="20" step="1" value="0" />
+                  </div>
+                </div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="heHoraReduzida" checked />
+                  <span>Aplicar hora noturna reduzida (52m30s — Art. 73, §1º CLT)</span>
+                </label>
+
+                <!-- DSR -->
+                <label class="checkbox-row">
+                  <input type="checkbox" id="heIncluirDsr" checked />
+                  <span>Incluir reflexo no DSR (Descanso Semanal Remunerado)</span>
+                </label>
+
+                <div class="form-row-2" id="heDsrFields">
+                  <div class="form-group">
+                    <label for="heDiasUteis" class="form-label">Dias úteis no mês</label>
+                    <input type="number" id="heDiasUteis" class="form-control" min="1" max="31" step="1" value="25" />
+                  </div>
+                  <div class="form-group">
+                    <label for="heDomingosFeriados" class="form-label">Domingos e Feriados</label>
+                    <input type="number" id="heDomingosFeriados" class="form-control" min="0" max="15" step="1" value="5" />
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Ações do Formulário -->
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-full">
+                Calcular Horas Extras
+              </button>
+              <button type="button" class="btn btn-secondary" id="btnHeLimpar" title="Limpar formulário">
+                Limpar
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- COLUNA DIREITA: DEMONSTRATIVO DE HORAS EXTRAS -->
+        <section class="card" aria-label="Demonstrativo de Horas Extras">
+          <div class="card-header result-toolbar">
+            <h2 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 17h6"></path>
+                <path d="M9 13h6"></path>
+                <path d="M9 9h2"></path>
+                <path d="M5 21h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2z"></path>
+              </svg>
+              Demonstrativo de Horas Extras
+            </h2>
+
+            <div class="result-toolbar-actions">
+              <button type="button" class="btn btn-ghost" id="btnHeCopiar">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copiar Resumo
+              </button>
+              <button type="button" class="btn btn-secondary" id="btnHeImprimir">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                Imprimir / Salvar PDF
+              </button>
+            </div>
+          </div>
+
+          <div id="heResultContainer" class="results-stack" aria-live="polite">
+            <div class="empty-state">
+              Preencha o salário e a quantidade de horas extras ao lado para visualizar o demonstrativo.
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer class="app-footer">
@@ -1861,6 +2185,8 @@
         elDemissao.value = '2026-11-20';
         elMotivo.value = 'sem_justa_causa';
         atualizarOpcoesAviso();
+      atualizarVisibilidadeJornada();
+      atualizarEstadoDsr();
         elAviso.value = 'indenizado';
         elFeriasVencidas.value = '0';
         elEstimarFgts.checked = true;
@@ -1922,9 +2248,515 @@
         calcularRescisao();
       });
 
+      // ========================================================================
+      // 11. NAVEGAÇÃO POR ABAS & CALCULADORA DE HORA EXTRA (CLT 2026)
+      // ========================================================================
+      const tabRescisao = document.getElementById('tabRescisao');
+      const tabHoraExtra = document.getElementById('tabHoraExtra');
+      const panelRescisao = document.getElementById('panelRescisao');
+      const panelHoraExtra = document.getElementById('panelHoraExtra');
+
+      const heForm = document.getElementById('horaExtraForm');
+      const elHeSalario = document.getElementById('heSalarioBruto');
+      const elHeJornada = document.getElementById('heJornada');
+      const elHeJornadaCustom = document.getElementById('heJornadaCustom');
+      const groupHeSalario = document.getElementById('groupHeSalario');
+      const groupHeJornadaCustom = document.getElementById('groupHeJornadaCustom');
+      const elHe50H = document.getElementById('he50Horas');
+      const elHe50M = document.getElementById('he50Minutos');
+      const elHe100H = document.getElementById('he100Horas');
+      const elHe100M = document.getElementById('he100Minutos');
+      const elHeAdicionaisBase = document.getElementById('heAdicionaisBase');
+      const elHeNot50H = document.getElementById('heNot50Horas');
+      const elHeNot50M = document.getElementById('heNot50Minutos');
+      const elHeNot100H = document.getElementById('heNot100Horas');
+      const elHeNot100M = document.getElementById('heNot100Minutos');
+      const elHePercNoturno = document.getElementById('hePercNoturno');
+      const elHeHoraReduzida = document.getElementById('heHoraReduzida');
+      const elHeIncluirDsr = document.getElementById('heIncluirDsr');
+      const elHeDiasUteis = document.getElementById('heDiasUteis');
+      const elHeDomingosFeriados = document.getElementById('heDomingosFeriados');
+      const elHeDependentes = document.getElementById('heDependentes');
+      const heResultContainer = document.getElementById('heResultContainer');
+      const btnHeLimpar = document.getElementById('btnHeLimpar');
+      const btnHeCopiar = document.getElementById('btnHeCopiar');
+      const btnHeImprimir = document.getElementById('btnHeImprimir');
+
+      let abaAtiva = 'rescisao';
+      let heValidacaoAtiva = false;
+      let ultimoResultadoHe = null;
+
+      function ativarAba(aba) {
+        abaAtiva = aba;
+        const isRescisao = aba === 'rescisao';
+        tabRescisao.classList.toggle('active', isRescisao);
+        tabRescisao.setAttribute('aria-selected', String(isRescisao));
+        panelRescisao.hidden = !isRescisao;
+
+        tabHoraExtra.classList.toggle('active', !isRescisao);
+        tabHoraExtra.setAttribute('aria-selected', String(!isRescisao));
+        panelHoraExtra.hidden = isRescisao;
+      }
+
+      tabRescisao.addEventListener('click', () => ativarAba('rescisao'));
+      tabHoraExtra.addEventListener('click', () => ativarAba('hora_extra'));
+
+      function parseTotalMinutos(elH, elM) {
+        const h = Math.max(0, parseInt(elH.value, 10) || 0);
+        const m = Math.max(0, parseInt(elM.value, 10) || 0);
+        return h * 60 + m;
+      }
+
+      function formatHorasMin(totalMinutos) {
+        const minRound = Math.round(totalMinutos);
+        const h = Math.floor(minRound / 60);
+        const m = minRound % 60;
+        return `${h}h ${String(m).padStart(2, '0')}min`;
+      }
+
+      function atualizarVisibilidadeJornada() {
+        const isCustom = elHeJornada.value === 'custom';
+        groupHeJornadaCustom.hidden = !isCustom;
+      }
+
+      function atualizarEstadoDsr() {
+        const ativo = elHeIncluirDsr.checked;
+        elHeDiasUteis.disabled = !ativo;
+        elHeDomingosFeriados.disabled = !ativo;
+      }
+
+      function calcularHoraExtra() {
+        const salario = parseBRL(elHeSalario.value);
+        const adicionaisBase = parseBRL(elHeAdicionaisBase.value);
+        const isCustomJornada = elHeJornada.value === 'custom';
+        const divisor = isCustomJornada
+          ? (parseFloat(elHeJornadaCustom.value) || 0)
+          : (parseFloat(elHeJornada.value) || 220);
+
+        const salarioInvalido = salario <= 0;
+        const divisorInvalido = isCustomJornada && divisor <= 0;
+
+        marcarErro(groupHeSalario, elHeSalario, heValidacaoAtiva && salarioInvalido);
+        marcarErro(groupHeJornadaCustom, elHeJornadaCustom, heValidacaoAtiva && divisorInvalido);
+
+        if (salarioInvalido || divisor <= 0) {
+          heResultContainer.innerHTML = heValidacaoAtiva
+            ? '<div class="empty-state">Corrija os campos destacados em vermelho para calcular as horas extras.</div>'
+            : '<div class="empty-state">Preencha o salário e a quantidade de horas extras ao lado para visualizar o demonstrativo.</div>';
+          ultimoResultadoHe = null;
+          return;
+        }
+
+        const baseCalculoHora = round2(salario + adicionaisBase);
+        const valorHoraNormal = baseCalculoHora / divisor;
+        const valorHora50 = valorHoraNormal * 1.5;
+        const valorHora100 = valorHoraNormal * 2.0;
+
+        const percNoturno = Math.max(0, Math.min(100, parseFloat(elHePercNoturno.value) || 0));
+        const fatorNoturno = 1 + percNoturno / 100;
+        // OJ 97 SDI-1 TST: adicional noturno integra a base da hora extra noturna
+        const valorHoraNot50 = valorHoraNormal * fatorNoturno * 1.5;
+        const valorHoraNot100 = valorHoraNormal * fatorNoturno * 2.0;
+
+        const aplicarHoraReduzida = elHeHoraReduzida.checked;
+        const fatorFicto = aplicarHoraReduzida ? (60 / 52.5) : 1;
+
+        const min50 = parseTotalMinutos(elHe50H, elHe50M);
+        const min100 = parseTotalMinutos(elHe100H, elHe100M);
+        const minNot50Relogio = parseTotalMinutos(elHeNot50H, elHeNot50M);
+        const minNot100Relogio = parseTotalMinutos(elHeNot100H, elHeNot100M);
+
+        const minNot50Computado = minNot50Relogio * fatorFicto;
+        const minNot100Computado = minNot100Relogio * fatorFicto;
+
+        const itens = [];
+        if (min50 > 0) {
+          const val = round2((min50 / 60) * valorHora50);
+          itens.push({
+            descricao: 'Hora Extra 50% (Dias úteis / Sábados)',
+            referencia: `${formatHorasMin(min50)} × ${formatBRL(valorHora50)}`,
+            valor: val
+          });
+        }
+        if (min100 > 0) {
+          const val = round2((min100 / 60) * valorHora100);
+          itens.push({
+            descricao: 'Hora Extra 100% (Domingos / Feriados)',
+            referencia: `${formatHorasMin(min100)} × ${formatBRL(valorHora100)}`,
+            valor: val
+          });
+        }
+        if (minNot50Relogio > 0) {
+          const val = round2((minNot50Computado / 60) * valorHoraNot50);
+          const refTempo = aplicarHoraReduzida
+            ? `${formatHorasMin(minNot50Relogio)} relógio → ${formatHorasMin(minNot50Computado)} fictas`
+            : `${formatHorasMin(minNot50Relogio)}`;
+          itens.push({
+            descricao: `Hora Extra Noturna 50% (+${percNoturno}% not.)`,
+            referencia: `${refTempo} × ${formatBRL(valorHoraNot50)}`,
+            valor: val
+          });
+        }
+        if (minNot100Relogio > 0) {
+          const val = round2((minNot100Computado / 60) * valorHoraNot100);
+          const refTempo = aplicarHoraReduzida
+            ? `${formatHorasMin(minNot100Relogio)} relógio → ${formatHorasMin(minNot100Computado)} fictas`
+            : `${formatHorasMin(minNot100Relogio)}`;
+          itens.push({
+            descricao: `Hora Extra Noturna 100% (+${percNoturno}% not.)`,
+            referencia: `${refTempo} × ${formatBRL(valorHoraNot100)}`,
+            valor: val
+          });
+        }
+
+        const totalHeBruto = round2(itens.reduce((acc, item) => acc + item.valor, 0));
+
+        // DSR sobre horas extras (Lei 605/1949 & Súmula 172 TST)
+        const incluirDsr = elHeIncluirDsr.checked;
+        const diasUteis = Math.max(1, parseInt(elHeDiasUteis.value, 10) || 25);
+        const domingosFeriados = Math.max(0, parseInt(elHeDomingosFeriados.value, 10) || 0);
+        const valorDsr = (incluirDsr && totalHeBruto > 0 && domingosFeriados > 0)
+          ? round2((totalHeBruto / diasUteis) * domingosFeriados)
+          : 0;
+
+        if (valorDsr > 0) {
+          itens.push({
+            descricao: 'DSR sobre Horas Extras (Descanso Semanal)',
+            referencia: `${domingosFeriados} dom./fer. ÷ ${diasUteis} dias úteis`,
+            valor: valorDsr
+          });
+        }
+
+        const totalBrutoAdicional = round2(totalHeBruto + valorDsr);
+
+        // Impacto marginal de INSS e IRRF 2026 no holerite
+        const dependentes = Math.max(0, parseInt(elHeDependentes.value, 10) || 0);
+        const inssBase = calcularINSS2026(baseCalculoHora);
+        const irrfBase = calcularIRRF2026(baseCalculoHora, inssBase.valor, dependentes);
+
+        const brutoComHe = round2(baseCalculoHora + totalBrutoAdicional);
+        const inssComHe = calcularINSS2026(brutoComHe);
+        const irrfComHe = calcularIRRF2026(brutoComHe, inssComHe.valor, dependentes);
+
+        const inssAdicional = round2(Math.max(0, inssComHe.valor - inssBase.valor));
+        const irrfAdicional = round2(Math.max(0, irrfComHe.valor - irrfBase.valor));
+        const totalDescontosAdicionais = round2(inssAdicional + irrfAdicional);
+        const liquidoAdicional = round2(Math.max(0, totalBrutoAdicional - totalDescontosAdicionais));
+        const fgtsAdicional = round2(totalBrutoAdicional * 0.08);
+
+        ultimoResultadoHe = {
+          salario,
+          adicionaisBase,
+          baseCalculoHora,
+          divisor,
+          valorHoraNormal,
+          valorHora50,
+          valorHora100,
+          valorHoraNot50,
+          valorHoraNot100,
+          percNoturno,
+          aplicarHoraReduzida,
+          incluirDsr,
+          diasUteis,
+          domingosFeriados,
+          itens,
+          totalHeBruto,
+          valorDsr,
+          totalBrutoAdicional,
+          inssAdicional,
+          irrfAdicional,
+          totalDescontosAdicionais,
+          liquidoAdicional,
+          fgtsAdicional,
+          irrfComHeCriterio: irrfComHe.criterio
+        };
+
+        renderResultadosHe(ultimoResultadoHe);
+      }
+
+      function renderResultadosHe(r) {
+        const rowsItens = r.itens.length > 0
+          ? r.itens.map(item => `
+              <tr>
+                <td>${item.descricao}</td>
+                <td class="col-ref">${item.referencia}</td>
+                <td class="col-val val-pos">+ ${formatBRL(item.valor)}</td>
+              </tr>
+            `).join('')
+          : '<tr><td colspan="3" class="col-ref" style="text-align:center;">Informe ao menos uma quantidade de horas extras para calcular.</td></tr>';
+
+        heResultContainer.innerHTML = `
+          <!-- Cards de Destaque -->
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-proventos">
+              <span class="kpi-label">Valor da Hora Normal</span>
+              <span class="kpi-value">${formatBRL(r.valorHoraNormal)}</span>
+              <span class="kpi-sub">50%: ${formatBRL(r.valorHora50)} • 100%: ${formatBRL(r.valorHora100)}</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Total Horas Extras</span>
+              <span class="kpi-value">${formatBRL(r.totalHeBruto)}</span>
+              <span class="kpi-sub">Sem reflexo no DSR</span>
+            </div>
+            <div class="kpi-card kpi-fgts">
+              <span class="kpi-label">Reflexo no DSR</span>
+              <span class="kpi-value">${formatBRL(r.valorDsr)}</span>
+              <span class="kpi-sub">${r.incluirDsr ? `${r.domingosFeriados} ÷ ${r.diasUteis} dias úteis` : 'DSR desativado'}</span>
+            </div>
+            <div class="kpi-card kpi-liquido">
+              <span class="kpi-label">Líquido Adicional Est.</span>
+              <span class="kpi-value">${formatBRL(r.liquidoAdicional)}</span>
+              <span class="kpi-sub">Após Δ INSS e Δ IRRF 2026</span>
+            </div>
+          </div>
+
+          <!-- Tabela de Verbas -->
+          <div class="trct-section">
+            <h3 class="trct-section-title"><span class="dot dot-green"></span> Detalhamento das Horas Extras e Reflexos</h3>
+            <div class="table-wrapper">
+              <table class="trct-table">
+                <thead>
+                  <tr>
+                    <th>Descrição</th>
+                    <th>Referência</th>
+                    <th class="col-val">Valor</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsItens}</tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2">Total Bruto Adicional (HE + DSR)</td>
+                    <td class="col-val val-pos">${formatBRL(r.totalBrutoAdicional)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Impacto Tributário 2026 -->
+          <div class="trct-section">
+            <h3 class="trct-section-title"><span class="dot dot-red"></span> Impacto Estimado na Folha (INSS &amp; IRRF 2026)</h3>
+            <div class="table-wrapper">
+              <table class="trct-table">
+                <thead>
+                  <tr>
+                    <th>Encargo / Reflexo</th>
+                    <th>Base / Critério</th>
+                    <th class="col-val">Valor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>INSS Adicional (diferença na folha)</td>
+                    <td class="col-ref">Tabela progressiva 2026</td>
+                    <td class="col-val val-neg">- ${formatBRL(r.inssAdicional)}</td>
+                  </tr>
+                  <tr>
+                    <td>IRRF Adicional (diferença na folha)</td>
+                    <td class="col-ref">Lei 15.270/2025 (2026)</td>
+                    <td class="col-val val-neg">- ${formatBRL(r.irrfAdicional)}</td>
+                  </tr>
+                  <tr>
+                    <td>FGTS sobre Horas Extras + DSR (8%)</td>
+                    <td class="col-ref">Depositado pela empresa (não desconta)</td>
+                    <td class="col-val">${formatBRL(r.fgtsAdicional)}</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2">Total de Descontos Adicionais Estimados</td>
+                    <td class="col-val val-neg">- ${formatBRL(r.totalDescontosAdicionais)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Consolidado Final -->
+          <div class="summary-banner">
+            <div class="summary-item">
+              <div class="summary-item-label">Total Bruto (HE + DSR)</div>
+              <div class="summary-item-value">${formatBRL(r.totalBrutoAdicional)}</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-item-label">Descontos Adicionais (Δ INSS + Δ IRRF)</div>
+              <div class="summary-item-value">- ${formatBRL(r.totalDescontosAdicionais)}</div>
+            </div>
+            <div class="summary-item highlight">
+              <div class="summary-item-label">Valor Líquido Adicional no Holerite</div>
+              <div class="summary-item-value">${formatBRL(r.liquidoAdicional)}</div>
+            </div>
+          </div>
+
+          <!-- Memória de Cálculo -->
+          <div class="trct-section">
+            <h3 class="trct-section-title">Memória de Cálculo &amp; Valores Unitários</h3>
+            <div class="memory-grid">
+              <div class="memory-item">
+                <strong>Base de Cálculo da Hora</strong>
+                ${formatBRL(r.baseCalculoHora)} (${formatBRL(r.salario)}${r.adicionaisBase > 0 ? ` + ${formatBRL(r.adicionaisBase)} adic.` : ''}) ÷ ${r.divisor}h
+              </div>
+              <div class="memory-item">
+                <strong>Hora Extra Diurna</strong>
+                50%: ${formatBRL(r.valorHora50)}/h • 100%: ${formatBRL(r.valorHora100)}/h
+              </div>
+              <div class="memory-item">
+                <strong>Hora Extra Noturna (+${r.percNoturno}%)</strong>
+                50%: ${formatBRL(r.valorHoraNot50)}/h • 100%: ${formatBRL(r.valorHoraNot100)}/h ${r.aplicarHoraReduzida ? '(hora ficta 52m30s)' : '(hora relógio 60m)'}
+              </div>
+              <div class="memory-item">
+                <strong>Critério IRRF 2026 (Folha com HE)</strong>
+                ${r.irrfComHeCriterio}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function copiarResumoHe() {
+        if (!ultimoResultadoHe) {
+          showToast('Calcule as horas extras antes de copiar o resumo.');
+          return;
+        }
+        const r = ultimoResultadoHe;
+        const linhas = [
+          '=== DEMONSTRATIVO DE HORAS EXTRAS CLT 2026 ===',
+          `Base de Cálculo: ${formatBRL(r.baseCalculoHora)} (Divisor ${r.divisor}h)`,
+          `Valor Hora Normal: ${formatBRL(r.valorHoraNormal)} | HE 50%: ${formatBRL(r.valorHora50)} | HE 100%: ${formatBRL(r.valorHora100)}`,
+          '',
+          '--- HORAS EXTRAS & REFLEXOS ---',
+          ...(r.itens.length ? r.itens.map(i => `• ${i.descricao} (${i.referencia}): + ${formatBRL(i.valor)}`) : ['• Nenhuma hora extra informada']),
+          `Total Bruto (HE + DSR): ${formatBRL(r.totalBrutoAdicional)}`,
+          '',
+          '--- IMPACTO ESTIMADO 2026 ---',
+          `• INSS Adicional: - ${formatBRL(r.inssAdicional)}`,
+          `• IRRF Adicional: - ${formatBRL(r.irrfAdicional)}`,
+          `• FGTS Adicional (8% conta vinculada): ${formatBRL(r.fgtsAdicional)}`,
+          `LÍQUIDO ADICIONAL ESTIMADO: ${formatBRL(r.liquidoAdicional)}`
+        ];
+
+        const texto = linhas.join('\n');
+
+        function fallbackCopy() {
+          const textarea = document.createElement('textarea');
+          textarea.value = texto;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          let ok = false;
+          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+          document.body.removeChild(textarea);
+          showToast(ok ? 'Resumo de horas extras copiado!' : 'Não foi possível copiar automaticamente.');
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto)
+            .then(() => showToast('Resumo de horas extras copiado!'))
+            .catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      function preencherExemploHe() {
+        heValidacaoAtiva = true;
+        elHeSalario.value = formatBRL(5800.00);
+        elHeJornada.value = '220';
+        atualizarVisibilidadeJornada();
+        elHe50H.value = '12';
+        elHe50M.value = '30';
+        elHe100H.value = '4';
+        elHe100M.value = '0';
+        elHeAdicionaisBase.value = formatBRL(0);
+        elHeNot50H.value = '2';
+        elHeNot50M.value = '0';
+        elHeNot100H.value = '0';
+        elHeNot100M.value = '0';
+        elHePercNoturno.value = '20';
+        elHeHoraReduzida.checked = true;
+        elHeIncluirDsr.checked = true;
+        atualizarEstadoDsr();
+        elHeDiasUteis.value = '25';
+        elHeDomingosFeriados.value = '5';
+        elHeDependentes.value = '1';
+        calcularHoraExtra();
+      }
+
+      function limparFormularioHe() {
+        elHeSalario.value = '';
+        elHeJornada.value = '220';
+        elHeJornadaCustom.value = '';
+        atualizarVisibilidadeJornada();
+        elHe50H.value = '0';
+        elHe50M.value = '0';
+        elHe100H.value = '0';
+        elHe100M.value = '0';
+        elHeAdicionaisBase.value = '';
+        elHeNot50H.value = '0';
+        elHeNot50M.value = '0';
+        elHeNot100H.value = '0';
+        elHeNot100M.value = '0';
+        elHePercNoturno.value = '20';
+        elHeHoraReduzida.checked = true;
+        elHeIncluirDsr.checked = true;
+        atualizarEstadoDsr();
+        elHeDiasUteis.value = '25';
+        elHeDomingosFeriados.value = '5';
+        elHeDependentes.value = '0';
+        heValidacaoAtiva = false;
+        marcarErro(groupHeSalario, elHeSalario, false);
+        marcarErro(groupHeJornadaCustom, elHeJornadaCustom, false);
+        heResultContainer.innerHTML = '<div class="empty-state">Preencha o salário e a quantidade de horas extras ao lado para visualizar o demonstrativo.</div>';
+        ultimoResultadoHe = null;
+      }
+
+      // Eventos da Calculadora de Hora Extra
+      [elHeSalario, elHeAdicionaisBase].forEach(input => {
+        input.addEventListener('input', () => {
+          applyCurrencyMask(input);
+          calcularHoraExtra();
+        });
+      });
+
+      [
+        elHeJornadaCustom, elHe50H, elHe50M, elHe100H, elHe100M,
+        elHeNot50H, elHeNot50M, elHeNot100H, elHeNot100M,
+        elHePercNoturno, elHeDiasUteis, elHeDomingosFeriados, elHeDependentes
+      ].forEach(input => {
+        input.addEventListener('input', calcularHoraExtra);
+      });
+
+      elHeJornada.addEventListener('change', () => {
+        atualizarVisibilidadeJornada();
+        calcularHoraExtra();
+      });
+
+      elHeHoraReduzida.addEventListener('change', calcularHoraExtra);
+
+      elHeIncluirDsr.addEventListener('change', () => {
+        atualizarEstadoDsr();
+        calcularHoraExtra();
+      });
+
+      heForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        heValidacaoAtiva = true;
+        calcularHoraExtra();
+      });
+
+      btnHeLimpar.addEventListener('click', limparFormularioHe);
+      btnHeCopiar.addEventListener('click', copiarResumoHe);
+      btnHeImprimir.addEventListener('click', () => window.print());
+
       btnExemplo.addEventListener('click', () => {
-        preencherExemplo();
-        showToast('Dados de exemplo carregados!');
+        if (abaAtiva === 'hora_extra') {
+          preencherExemploHe();
+          showToast('Exemplo de horas extras carregado!');
+        } else {
+          preencherExemplo();
+          showToast('Dados de exemplo carregados!');
+        }
       });
 
       btnLimpar.addEventListener('click', limparFormulario);
